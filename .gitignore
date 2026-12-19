@@ -1,0 +1,12 @@
+# Vivado and XSim outputs
+/build/
+/.Xil/
+/xsim.dir/
+*.jou
+*.log
+*.wdb
+*.pb
+
+# Local simulation outputs
+*.vvp
+*.vcd

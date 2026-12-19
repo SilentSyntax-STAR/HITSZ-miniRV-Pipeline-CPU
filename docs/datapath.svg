@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" role="img" aria-labelledby="title desc">
+  <title id="title">miniRV 五级流水线与译码级前递</title>
+  <desc id="desc">指令从取指经过译码、执行、访存、写回。EX、MEM 和 WB 的可用结果可直接送回 ID，由 ID 为下一条指令选择操作数。</desc>
+  <defs>
+    <marker id="flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#a9b9cf" stroke-width="1.6"/>
+    </marker>
+    <marker id="back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#6ee7cf" stroke-width="1.7"/>
+    </marker>
+    <style>
+      text {font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .abbr {fill:#f6f8fc;font-size:32px;font-weight:700}
+      .name {fill:#cfdae9;font-size:16px}
+      .stage {fill:#21314b;stroke:#445670;stroke-width:1.4}
+    </style>
+  </defs>
+  <rect width="960" height="282" rx="14" fill="#142136"/>
+  <text x="38" y="42" fill="#dceafa" font-size="19" font-weight="600">miniRV · 五级流水线</text>
+  <path d="M38 57H922" stroke="#34455e"/>
+  <g fill="none" stroke="#a9b9cf" stroke-width="2" marker-end="url(#flow)">
+    <path d="M184 126h32"/><path d="M369 126h32"/><path d="M554 126h32"/><path d="M739 126h32"/>
+  </g>
+  <g>
+    <rect class="stage" x="38" y="79" width="145" height="95" rx="8"/>
+    <rect x="223" y="79" width="145" height="95" rx="8" fill="#153e45" stroke="#59cbb5" stroke-width="1.7"/>
+    <rect class="stage" x="408" y="79" width="145" height="95" rx="8"/>
+    <rect class="stage" x="593" y="79" width="145" height="95" rx="8"/>
+    <rect class="stage" x="778" y="79" width="145" height="95" rx="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="abbr" x="110" y="122">IF</text><text class="name" x="110" y="151">取指</text>
+    <text class="abbr" x="295" y="122">ID</text><text class="name" x="295" y="151">译码 · 选操作数</text>
+    <text class="abbr" x="480" y="122">EX</text><text class="name" x="480" y="151">执行 · 分支判定</text>
+    <text class="abbr" x="665" y="122">MEM</text><text class="name" x="665" y="151">访存</text>
+    <text class="abbr" x="850" y="122">WB</text><text class="name" x="850" y="151">写回</text>
+  </g>
+  <g fill="none" stroke="#6ee7cf" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M850 175v35H295v-32" marker-end="url(#back)"/>
+    <path d="M665 175v35M480 175v35"/>
+  </g>
+  <g fill="#6ee7cf"><circle cx="665" cy="210" r="3.8"/><circle cx="480" cy="210" r="3.8"/></g>
+  <text x="295" y="249" fill="#a4eddf" font-size="16">前递到 ID：优先选择最近一级已就绪的写回值</text>
+</svg>

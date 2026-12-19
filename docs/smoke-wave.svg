@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 385" role="img" aria-labelledby="title desc">
+  <title id="title">miniRV 核级仿真：一次 Load-Use 等待与分支重定向</title>
+  <desc id="desc">从测试台生成的 VCD 提取的 65 至 195 纳秒波形。75 纳秒检测到数据冒险，85 纳秒请求地址 0x28，115 纳秒收到 39，135 纳秒分支转到 0x18，175 纳秒向地址 0x2c 写入 42。末尾的 JAL 是测试程序的停车循环。</desc>
+  <style>
+    text {font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+    .signal {font-family:Consolas,"DejaVu Sans Mono",monospace;fill:#e2eaf5;font-size:16px}
+    .tick {fill:#afbdd0;font:14px Consolas,monospace;text-anchor:middle}
+    .data {fill:#eaf0f7;font:14px Consolas,monospace}
+  </style>
+  <rect width="960" height="385" rx="12" fill="#152238"/>
+  <text x="23" y="35" fill="#f6f8fc" font-size="24" font-weight="650">一次访存等待与分支重定向</text>
+  <text x="24" y="62" fill="#bdcce0" font-size="15">CPU 核级自检 · Icarus Verilog 11.0 · 取样区间 65–195 ns</text>
+  <text x="24" y="95" fill="#afbdd0" font-size="14">仿真时间 (ns)</text>
+  <path d="M224.0 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="224.0" y="95" class="tick">65</text>
+  <path d="M278.2 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="278.2" y="95" class="tick">75</text>
+  <path d="M332.3 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="332.3" y="95" class="tick">85</text>
+  <path d="M386.5 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M440.6 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M494.8 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="494.8" y="95" class="tick">115</text>
+  <path d="M548.9 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M603.1 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="603.1" y="95" class="tick">135</text>
+  <path d="M657.2 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M711.4 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M765.5 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M819.7 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="819.7" y="95" class="tick">175</text>
+  <path d="M873.8 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M928.0 104 V366" stroke="#344359" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="928.0" y="95" class="tick">195</text>
+  <text class="signal" x="24" y="140">id_data_hazard</text>
+  <path d="M224 141 H278.2 V125 H332.3 V141 H928" stroke="#6ee7cf" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <circle cx="278.2" cy="125" r="3.5" fill="#6ee7cf"/>
+  <text class="signal" x="24" y="183">|daccess_ren</text>
+  <path d="M224 184 H332.3 V168 H386.5 V184 H928" stroke="#e9bd76" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <circle cx="332.3" cy="168" r="3.5" fill="#e9bd76"/>
+  <text class="data" x="336.3" y="161">R[0x28]</text>
+  <text class="signal" x="24" y="226">pipeline_stall</text>
+  <path d="M224 227 H332.3 V211 H494.8 V227 H819.7 V211 H928.0 V227 H928" stroke="#6ee7cf" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <circle cx="332.3" cy="211" r="3.5" fill="#6ee7cf"/>
+  <text class="signal" x="24" y="269">daccess_rvalid</text>
+  <path d="M224 270 H494.8 V254 H548.9 V270 H928" stroke="#e9bd76" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <circle cx="494.8" cy="254" r="3.5" fill="#e9bd76"/>
+  <text class="data" x="498.8" y="247">data = 39</text>
+  <text class="signal" x="24" y="312">ex_redirect</text>
+  <path d="M224 313 H603.1 V297 H657.2 V313 H819.7 V297 H928" stroke="#c4b4f3" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <circle cx="603.1" cy="297" r="3.5" fill="#c4b4f3"/>
+  <text class="data" x="607.1" y="290">PC → 0x18</text>
+  <text class="data" x="823.7" y="290">jal</text>
+  <text class="signal" x="24" y="355">|daccess_wen</text>
+  <path d="M224 356 H819.7 V340 H873.8 V356 H928" stroke="#e9bd76" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <circle cx="819.7" cy="340" r="3.5" fill="#e9bd76"/>
+  <text class="data" x="823.7" y="333">W[0x2c] = 42</text>
+</svg>

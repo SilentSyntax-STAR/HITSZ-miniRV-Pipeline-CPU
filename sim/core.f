@@ -1,0 +1,13 @@
++incdir+src/rtl
+src/rtl/ALU.v
+src/rtl/Controller.v
+src/rtl/MEXT.v
+src/rtl/MREQ.v
+src/rtl/NPC.v
+src/rtl/PC.v
+src/rtl/RF.v
+src/rtl/SEXT.v
+src/rtl/divider.v
+src/rtl/multiplier.v
+src/rtl/cpu_core.v
+sim/pipeline_smoke_tb.sv
